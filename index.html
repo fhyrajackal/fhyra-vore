@@ -320,7 +320,6 @@
   }
   .whisper.fade { opacity: 0; }
   .chamber-info { margin: 0.75rem auto 0; padding-top: 0.7rem; border-top: 1px solid var(--border); max-width: 560px; }
-  #chamberTitle { color: var(--soft); font-weight: 650; font-size: 0.86rem; }
   #chamberDescription { margin: 0.2rem 0 0; font-size: 0.8rem; }
 
   /* ---------- Stats ---------- */
@@ -456,7 +455,6 @@
 
 <div class="page">
   <header class="hero">
-    <div class="eyebrow">A game of devotion &amp; digestion</div>
     <h1>At Fhyra's Insatiably Voracious Whims</h1>
     <p class="subtitle">Fulfill the real purpose of your existence as my squirmy toy to churn away~</p>
   </header>
@@ -466,7 +464,7 @@
   <section id="mainMenu" class="menu">
     <div class="panel">
       <h2>Offer yourself as tribute.</h2>
-      <p class="muted">Choose a username for the doomed morsel. Your entire life has been leading up to this moment. To the moment you so worshipfully serve the goddess in a display of pure devotion. To the moment I make you disappear like the little snack you were always meant to be..</p>
+      <p class="muted">Choose a name for the doomed morsel. Your entire life has been leading up to this moment. Worshipfully serve the goddess in a display of pure devotion. Amuse me, appease me, I will make you disappear like the little snack you were always meant to be.</p>
       <label class="field-label" for="initiatorNameInput">Preything username</label>
       <input id="initiatorNameInput" maxlength="40" autocomplete="nickname" placeholder="What shall I call my food?" enterkeyhint="go">
       <button id="initiateButton" type="button">Start a new sacrifice~</button>
@@ -525,7 +523,6 @@
           <p id="sceneText"></p>
           <p id="sceneWhisper" class="whisper"></p>
           <div class="chamber-info hidden" id="chamberPanel">
-            <div id="chamberTitle"></div>
             <p id="chamberDescription" class="muted"></p>
           </div>
         </section>
@@ -577,13 +574,12 @@
         </section>
 
         <section class="panel hidden" id="initiatorActions">
-          <div class="kicker">Your dwindling options</div>
           <h2>What will you do?</h2>
           <div class="action-grid">
-            <button id="struggleButton" type="button" class="danger stack">Struggle<small>Protect health · costs stamina</small></button>
-            <button id="worshipButton" type="button" class="good stack">Worship<small>Protect stamina · pleases her</small></button>
-            <button id="begButton" type="button" class="gold stack">Beg for mercy<small>Roll a d20 · adorable</small></button>
-            <button id="squirmButton" type="button" class="stack">Squirm<small>10s tapping · amuses her</small></button>
+            <button id="struggleButton" type="button" class="danger stack">Struggle</button>
+            <button id="worshipButton" type="button" class="good stack">Worship</button>
+            <button id="begButton" type="button" class="gold stack">Beg for mercy</button>
+            <button id="squirmButton" type="button" class="stack">Squirm</button>
           </div>
           <div id="squirmArena" class="hidden">
             <div id="squirmTimer">10.0s</div>
@@ -607,7 +603,7 @@
               <li><b>Beg</b> rolls a d20. A natural 20 earns instant relief, a natural 1 is just pathetic, anything else lets Fhyra grant or deny you.</li>
               <li><b>Squirm</b> gives you 10 seconds to tap as fast as you can. Every squirm pleases her and tires you.</li>
               <li>All four share a 30s cooldown. At 0 stamina you're <b>exhausted</b>: you can't struggle and health drains faster.</li>
-              <li>When Fhyra's pleasure hits 100%, she can <b>Savor</b> you (a breather) or <b>Devour</b> you (a surge of digestion). Choose how you please her wisely.</li>
+              <li>When Fhyra's pleasure hits 100%, she can <b>Savor</b> you or <b>Devour</b> you. Choose how you please her wisely.</li>
               <li>Extra tributes paid during the game restore health: +1 per $5.</li>
             </ul>
           </details>
@@ -673,7 +669,7 @@
 
       <div class="col col-side">
         <section id="chatBox" class="panel">
-          <div class="chat-head"><h2>Private chat</h2><span class="muted" style="font-size:.75rem">the log of your fateful end</span></div>
+          <div class="chat-head"><h2>Private chat</h2></div>
           <div id="messages" aria-live="polite"></div>
           <div class="quick-lines" id="quickLines" aria-label="Quick lines"></div>
           <div id="chatRow">
@@ -686,7 +682,6 @@
           <div class="kicker">Extra tribute</div>
           <p class="muted" style="margin-top:0">Pay tribute to either beg for your life, or show gratitude for the privilege of serving as Fhyra's food toy. Tributes paid mid-game restore health.</p>
           <button id="extraTributeStartButton" type="button">Roll extra tribute</button>
-          <p id="extraTributeHint" class="muted hidden">The amount will roll for a moment before the payment links appear.</p>
           <p id="extraTributeJoinerLabel" class="muted hidden">Waiting for extra tribute…</p>
           <div id="extraTributeDraw" class="hidden">
             <div id="extraTributeHeading">Your extra tribute</div>
@@ -832,7 +827,7 @@ const WHISPERS = {
       "Her breath is warm on you. It smells like the decaying remains of whatever's left of your friends. She's hungry.",
       "She tilts you toward the light with a voracious smirk, never breaking eye contact.",
       "Her lips part, just slightly. You can see how wet the confines of her all-consuming maw are.",
-      "'You're shaking,' she grins. 'Good.'",
+      "'I can feel you shaking, sweetmeat~' She grins.",
       "You're nothing but a snack between her fingers, and you've never felt more vulnerable.",
       "Your tiny heartbeat spikes and flutters at her licking her lips."
     ],
@@ -859,7 +854,9 @@ const WHISPERS = {
       "The air is thick and hot. Each breath comes a little harder than the last.",
       "Something tingles along your skin. Digestion has a way of making itself known.",
       "Her palmpad presses down from outside. You can feel her smirking through her stomach.",
-      "You're getting softer. You try not to think about it."
+      "You're getting softer. You try not to think about it.",
+      "You'll soon meet your fateful end.",
+      "Succumb to your grisly fate for me, {pet}~"
     ]
   ],
   pred: [
@@ -1084,10 +1081,12 @@ function chamberName(state) {
   if (!route) return "grasp";
   return route.chambers[clamp(num(state.chamberIndex), 0, 1)];
 }
+const PET_NAMES = ["food", "meat", "snack", "morsel", "sweetmeat"];
 function fill(template, state, extra = {}) {
   return String(template)
     .replace(/\{prey\}/g, preyName(state))
     .replace(/\{chamber\}/g, chamberName(state).toLowerCase())
+    .replace(/\{pet\}/g, () => pick(PET_NAMES))
     .replace(/\{(\w+)\}/g, (m, k) => (k in extra ? String(extra[k]) : m));
 }
 
@@ -1439,9 +1438,8 @@ function renderGame() {
     const cName = route.chambers[clamp(chamberIndex, 0, 1)];
     $("sceneHeading").textContent = `${route.icon} ${route.name}: The ${cName}`;
     $("sceneText").textContent = fill(route.scene[isInitiator ? "prey" : "pred"][clamp(chamberIndex, 0, 1)], state);
-    $("chamberTitle").textContent = `Chamber ${chamberIndex === 0 ? "I" : "II"} · The ${cName}`;
     $("chamberDescription").textContent = chamberIndex === 0
-      ? "Health drains at 1.8/min and stamina at 9/min. No digestion... yet. Fhyra alone decides when to swallow."
+      ? "Health drains at 1.8/min and stamina at 9/min. No digestion... yet. That will soon change once she swallows you."
       : `Health drains at 6/min and stamina at 24/min. Digestion rises ${num(state.digestionRatePer10s, 1)} point(s) every 10s, at whatever pace Fhyra fancies.`;
   } else if (gameover) {
     $("sceneHeading").textContent = "GAME OVER";
@@ -2270,7 +2268,6 @@ function renderExtraTributePanel() {
   const start = $("extraTributeStartButton");
   start.classList.toggle("hidden", !isInitiator || pending);
   start.disabled = isInitiator && !joinerHasJoined;
-  $("extraTributeHint").classList.toggle("hidden", !isInitiator || !joinerHasJoined || pending);
   $("extraTributeJoinerLabel").classList.toggle("hidden", isInitiator || pending);
   const draw = $("extraTributeDraw");
   if (!pending) { draw.classList.add("hidden"); clearExtraTributeTimer(); return; }
@@ -2523,7 +2520,7 @@ async function createSession() {
       await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
         to_email: GODDESS_EMAIL_ADDRESS, join_link: joinLink, room_code: code, initiator_username: name
       });
-      setStatus("Invitation sent — waiting for Fhyra to come and devour you.");
+      setStatus("Ready to be my food, snack?");
     } catch (error) {
       console.error("Invitation email failed:", error);
       showError("Session created, but the invitation email failed. Check the EmailJS service, template and allowed domain.");
